@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-codex-mcp
+      name: 'dsh-codex-mcp'
+      config: {}

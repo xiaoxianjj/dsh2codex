@@ -1,0 +1,19 @@
+{
+  "name": "dsh-codex-mcp",
+  "version": "1.0.0",
+  "description": "在 DSH 桌面端启动本机 MCP 服务，让 Codex 参与 DSH 会话。",
+  "private": true,
+  "type": "module",
+  "engines": {"dsh": "=0.3.0-rc.2 || =0.3.0-rc.1"},
+  "exports": {".": "./index.mjs", "./client": "./client.js", "./icon": "./icon.svg"},
+  "files": ["index.mjs","client.js","icon.svg","cordis.patch.yml","src"],
+  "dsh": {
+    "bundle": {"patch": "./cordis.patch.yml", "platforms": ["darwin","win32"]},
+    "client": {"platform":"web","immediately":true,"inject":["@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-ui-workspace"]}
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack:plugin": "node scripts/package.mjs",
+    "test:host": "node scripts/check-host.mjs"
+  }
+}
